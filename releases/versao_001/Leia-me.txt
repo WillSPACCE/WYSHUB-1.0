@@ -1,0 +1,8 @@
+﻿WYSHUB - VersÃ£o portÃ¡til
+
+Esta versÃ£o portÃ¡til pode ser usada sem instalaÃ§Ã£o. Basta extrair a pasta e executar WYSHUB.exe.
+
+ObservaÃ§Ãµes:
+- Se o Windows pedir elevaÃ§Ã£o, aceite para funÃ§Ãµes de firewall e diagnÃ³stico.
+- O aplicativo jÃ¡ foi publicado como self-contained para funcionar sem .NET instalado.
+- Essa versÃ£o foi gerada para testes rÃ¡pidos.

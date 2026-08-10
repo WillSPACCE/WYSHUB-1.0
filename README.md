@@ -53,6 +53,7 @@ WYSHUB é um sistema desktop para suporte técnico, visitas de campo e auditoria
 - [instaladores/WYSHUB_Portavel](instaladores/WYSHUB_Portavel): pacote portátil com o executável, DLLs e dependências.
 - [instaladores/setup](instaladores/setup): scripts de instalação com atalhos para Windows.
 - [installer](installer): pacote adicional de distribuição.
+- [dependencias_offline](dependencias_offline): pasta local para instaladores offline usados pelo assistente.
 
 ## 🔐 Assinatura de código e build do instalador
 

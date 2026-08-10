@@ -17,10 +17,17 @@ ArchitecturesInstallIn64BitMode=x64
 Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "brazilianPortuguese"; MessagesFile: "compiler:Languages\BrazilianPortuguese.isl"
 
+[Run]
+Filename: "{cmd}"; Parameters: "/C \"\"{app}\install_dependencies.bat\"\""; WorkingDir: "{app}"; Flags: runhidden skipifsilent
+
 [Files]
+Source: "install_dependencies.bat"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\requirements.txt"; DestDir: "{app}"; Flags: ignoreversion
+
 Source: "..\WYSHUB_executavel\bin\Release\net8.0-windows\win-x64\publish\WYSHUB.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\WYSHUB_executavel\bin\Release\net8.0-windows\win-x64\publish\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "..\scripts\setup-wizard.ps1"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\dependencias_offline\*"; DestDir: "{app}\dependencias_offline"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{group}\WYSHUB"; Filename: "{app}\WYSHUB.exe"; WorkingDir: "{app}"; IconFilename: "{app}\WYSHUB.exe"

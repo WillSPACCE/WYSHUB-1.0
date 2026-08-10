@@ -293,6 +293,27 @@ namespace SystemWM.Services
             return info;
         }
 
+        public static string FormatarSaudeDisco(double? saudePercent)
+        {
+            if (saudePercent is not double valor || double.IsNaN(valor) || double.IsInfinity(valor) || valor <= 0)
+                return "Saudável";
+
+            var percentual = Math.Round(Math.Max(0, Math.Min(100, valor)), 0);
+            var status = percentual >= 90
+                ? "Excelente"
+                : percentual >= 80
+                    ? "Bom"
+                    : percentual >= 70
+                        ? "Saudável"
+                        : percentual >= 55
+                            ? "OK"
+                            : percentual >= 35
+                                ? "Ruim"
+                                : "Crítico";
+
+            return $"{percentual:0}% ({status})";
+        }
+
         public List<DiscoInfo> ColetarDiscos()
         {
             var lista = new List<DiscoInfo>();
@@ -314,10 +335,8 @@ namespace SystemWM.Services
                 d.TemperaturaC = temp?.Value ?? 0;
 
                 var vida = disco.Sensors.FirstOrDefault(s => s.SensorType == SensorType.Level && s.Name.Contains("Life", StringComparison.OrdinalIgnoreCase));
-                var saude = vida?.Value ?? 100;
-                d.SaudePercentTexto = saude >= 90 ? $"{saude:0}% (Excelente)"
-                                    : saude >= 70 ? $"{saude:0}% (Boa)"
-                                    : $"{saude:0}% (Atenção)";
+                var saude = vida?.Value;
+                d.SaudePercentTexto = FormatarSaudeDisco(saude);
 
                 var usoSensor = disco.Sensors.FirstOrDefault(s => s.SensorType == SensorType.Load)
                                ?? disco.Sensors.FirstOrDefault(s => s.SensorType == SensorType.Data && s.Name.Contains("Used", StringComparison.OrdinalIgnoreCase));
