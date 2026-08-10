@@ -58,6 +58,20 @@ namespace SystemWM.Views
             }
         }
 
+        public static double ObterTemperaturaExibicao(CpuInfo cpu, int indice)
+        {
+            if (cpu is null)
+                return 0;
+
+            if (indice < 0)
+                indice = 0;
+
+            if (cpu.TemperaturaPorNucleo.Count > indice && cpu.TemperaturaPorNucleo[indice] > 0)
+                return cpu.TemperaturaPorNucleo[indice];
+
+            return cpu.TemperaturaC > 0 ? cpu.TemperaturaC : 0;
+        }
+
         private void PreencherCpu(CpuInfo cpu)
         {
             TxtCpuNome.Text = cpu.Nome;
@@ -74,7 +88,7 @@ namespace SystemWM.Views
 
             var indice = Math.Min(_indiceCpuExibido, totalNucleos - 1);
             var usoNucleo = cpu.CargaPorNucleo.Count > indice ? cpu.CargaPorNucleo[indice] : cpu.UsoAtualPercent;
-            var tempNucleo = cpu.TemperaturaPorNucleo.Count > indice ? cpu.TemperaturaPorNucleo[indice] : cpu.TemperaturaC;
+            var tempNucleo = ObterTemperaturaExibicao(cpu, indice);
 
             TxtCpuUso.Text = usoNucleo > 0 ? $"{usoNucleo:0}%" : "N/D";
             TxtCpuFreq.Text = totalNucleos > 1
@@ -89,7 +103,7 @@ namespace SystemWM.Views
             AtualizarIndicadorPontos(IndicadorCpu, totalNucleos, _indiceCpuExibido);
 
             AtualizarRing(CpuRing, TxtCpuRing, Math.Max(0, cpu.UsoAtualPercent), 84d, 10d);
-            AtualizarTempRing(CpuTempRing, TxtCpuTempRing, Math.Max(0, cpu.TemperaturaC), 95, 64d, 8d);
+            AtualizarTempRing(CpuTempRing, TxtCpuTempRing, Math.Max(0, tempNucleo), 95, 64d, 8d);
         }
 
         private void PreencherRam(RamInfo ram)
