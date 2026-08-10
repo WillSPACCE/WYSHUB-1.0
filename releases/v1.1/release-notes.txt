@@ -1,0 +1,11 @@
+WYSHUB v1.1
+
+Release com o instalador e a versão portátil separados em pastas distintas.
+
+Inclui:
+- instalador em releases/v1.1/installer/WYSHUB_Setup.exe
+- versão portátil em releases/v1.1/portable/WYSHUB_Portable.zip
+
+Requisitos:
+- Windows 10 ou 11
+- permissão de administrador para funções avançadas
